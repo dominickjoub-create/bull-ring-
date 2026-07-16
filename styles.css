@@ -53,7 +53,7 @@ img { max-width: 100%; display: block; }
 
 .container { width: min(1180px, 92vw); margin-inline: auto; }
 
-.section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; position: relative; }
+.section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; position: relative; scroll-margin-top: 74px; }
 
 .section--alt {
   background:
@@ -169,7 +169,7 @@ img { max-width: 100%; display: block; }
 .nav {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 200;
   background: rgba(12, 10, 9, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -984,34 +984,90 @@ img { max-width: 100%; display: block; }
 
 @media (max-width: 760px) {
   body { font-size: 1rem; }
+  .container { width: min(1180px, 90vw); }
+  .section { padding: 3.6rem 0; scroll-margin-top: 66px; }
+  .section__lede { margin-bottom: 2.2rem; }
+
+  /* ---- Mobile nav: panel anchored right under the sticky header ---- */
+  .nav__inner { padding: 0.7rem 0; }
   .nav__links {
-    position: fixed;
-    top: 59px;
+    position: absolute;
+    top: 100%;
     left: 0; right: 0;
     flex-direction: column;
     gap: 0;
-    background: rgba(12, 10, 9, 0.97);
-    backdrop-filter: blur(16px);
+    background: rgba(12, 10, 9, 0.98);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--line);
-    padding: 0.6rem 4vw 1.2rem;
-    transform: translateY(-130%);
-    transition: transform 0.3s ease;
-    z-index: -1;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5);
+    padding: 0.4rem 5vw 1rem;
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s;
+    z-index: 190;
   }
-  .nav__links.is-open { transform: none; }
-  .nav__links a { padding: 0.85rem 0; border-bottom: 1px solid rgba(239, 230, 213, 0.07); }
+  .nav__links.is-open { transform: none; opacity: 1; visibility: visible; }
+  .nav__links a {
+    padding: 0.95rem 0.2rem;
+    opacity: 0.92;
+    border-bottom: 1px solid rgba(239, 230, 213, 0.08);
+  }
+  .nav__links a::after { display: none; }
   .nav__cta { display: none; }
   .nav__burger { display: flex; }
-  .nav__wordmark { font-size: 0.88rem; padding-right: 0.8rem; }
-  .nav__bull { height: 36px; }
-  .hero__stats { grid-template-columns: 1fr 1fr; }
+  .nav__wordmark { font-size: 0.82rem; letter-spacing: 0.1em; padding-right: 0.6rem; }
+  .nav__bull { height: 34px; }
+
+  /* ---- Hero ---- */
+  .hero { padding-top: 2.4rem; }
+  .hero__title { margin: 0.2rem 0 1.2rem; }
+  .hero__sub { font-size: 1.05rem; margin-bottom: 1.8rem; }
+  .hero__actions { gap: 0.8rem; margin-bottom: 2rem; }
+  .hero__actions .btn { width: 100%; }
+  .hero__points { gap: 0.55rem 1.3rem; }
+  .hero__points li { font-size: 0.78rem; letter-spacing: 0.16em; }
+  .hero__stats {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2.4rem;
+    border-radius: var(--radius);
+  }
+  .stat { padding: 1.15rem 0.7rem; }
+  .stat strong { font-size: 1.6rem; }
+  .stat span { font-size: 0.72rem; letter-spacing: 0.06em; }
+
+  /* ---- About: centered, contained logo ---- */
+  .about__media { text-align: center; }
+  .about__logo { max-width: 340px; margin: 0 auto; }
+  .about__quote { text-align: left; margin-top: 1.4rem; font-size: 1rem; }
+  .about__tags { justify-content: center; margin: 1.4rem 0; }
+
+  /* ---- Cards / grids stack ---- */
   .cards { grid-template-columns: 1fr; }
-  .card--wide { flex-direction: column; align-items: flex-start; }
+  .card { padding: 1.6rem 1.4rem; }
+  .card--wide { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .card--wide .btn { width: 100%; }
+  .spec--featured { padding: 1.9rem 1.5rem; }
+  .spec--featured h3 { font-size: 1.8rem; }
+  .spec--featured .btn { width: 100%; }
+  .spec__list { grid-template-columns: 1fr; }
   .tf__grid { grid-template-columns: 1fr; }
+  .tf__cta { margin-top: 2.4rem; }
+  .tf__cta .btn { width: 100%; }
   .steps { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; }
   .form__row:has(.field--sm) { grid-template-columns: 1fr; }
-  .spec__list { grid-template-columns: 1fr; }
+
+  /* ---- Footer ---- */
+  .footer__inner { padding: 2.6rem 0; gap: 1.8rem; }
+
   .hero__badge { left: 10px; bottom: 12px; }
-  .fab { right: 16px; bottom: 16px; }
+  .fab { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+}
+
+@media (max-width: 400px) {
+  .hero__points li { font-size: 0.72rem; }
+  .stat strong { font-size: 1.45rem; }
+  .btn { font-size: 0.9rem; }
 }
